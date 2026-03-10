@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'map_screen.dart'; //
+import 'map_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   @override
@@ -7,61 +7,128 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  String rideStatus = 'Ready to Ride';
+  String driverStatus = 'Driver Online';
+
+  void _showRideBottomSheet() {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (context) => Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        ),
+        padding: EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('Book Ride',
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+            SizedBox(height: 20),
+            ListTile(
+              leading: Icon(Icons.two_wheeler),
+              title: Text('Bike'),
+              subtitle: Text('₹50/km'),
+              trailing: Icon(Icons.arrow_forward_ios),
+              onTap: () => Navigator.pop(context),
+            ),
+            ListTile(
+              leading: Icon(Icons.local_taxi),
+              title: Text('Car'),
+              subtitle: Text('₹100/km'),
+              trailing: Icon(Icons.arrow_forward_ios),
+              onTap: () => Navigator.pop(context),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showSOSAlert() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Row(children: [
+          Icon(Icons.sos, color: Colors.red),
+          SizedBox(width: 10),
+          Text('SOS')
+        ]),
+        content: Text('Emergency call to 100\nLocation shared with police'),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(context), child: Text('Cancel')),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(context),
+            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+            child: Text('Send SOS', style: TextStyle(color: Colors.white)),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFF4CAF50), Color(0xFF2E7D32)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Colors.green.shade400, Colors.green.shade700],
           ),
         ),
         child: SafeArea(
           child: Column(
             children: [
-              // Logo & Status
+              // Header
               Padding(
-                padding: EdgeInsets.all(30),
-                child: Column(
+                padding: EdgeInsets.all(20),
+                child: Row(
                   children: [
-                    Icon(Icons.speed, size: 80, color: Colors.white),
-                    SizedBox(height: 20),
-                    Text(
-                      '🚀 SPEEDRIDER',
-                      style: TextStyle(
-                        fontSize: 40,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
+                    CircleAvatar(
+                      radius: 30,
+                      backgroundColor: Colors.white,
+                      child: Icon(Icons.person, size: 35, color: Colors.green),
                     ),
-                    SizedBox(height: 10),
-                    Text(
-                      'Ready for your ride?',
-                      style: TextStyle(fontSize: 18, color: Colors.white70),
+                    SizedBox(width: 15),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Welcome Back!',
+                            style:
+                                TextStyle(fontSize: 20, color: Colors.white)),
+                        Text('Pkparasar11',
+                            style: TextStyle(
+                                fontSize: 16,
+                                color: Colors.white70,
+                                fontWeight: FontWeight.bold)),
+                      ],
                     ),
                   ],
                 ),
               ),
 
-              // Live Status Cards
+              // Status Cards
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20),
                 child: Row(
                   children: [
                     Expanded(
                       child: Card(
-                        color: Colors.white.withOpacity(0.2),
+                        color: Colors.white.withOpacity(0.9),
                         child: Padding(
-                          padding: EdgeInsets.all(20),
+                          padding: EdgeInsets.all(15),
                           child: Column(
                             children: [
-                              Icon(Icons.location_on,
-                                  color: Colors.yellow, size: 30),
-                              Text('Live GPS',
-                                  style: TextStyle(
-                                      color: Colors.white, fontSize: 16)),
+                              Icon(Icons.gps_fixed,
+                                  color: Colors.green, size: 30),
+                              SizedBox(height: 5),
+                              Text('GPS',
+                                  style:
+                                      TextStyle(fontWeight: FontWeight.bold)),
                               Text('Active',
                                   style: TextStyle(
                                       color: Colors.green,
@@ -71,22 +138,23 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                     ),
-                    SizedBox(width: 10),
+                    SizedBox(width: 15),
                     Expanded(
                       child: Card(
-                        color: Colors.white.withOpacity(0.2),
+                        color: Colors.white.withOpacity(0.9),
                         child: Padding(
-                          padding: EdgeInsets.all(20),
+                          padding: EdgeInsets.all(15),
                           child: Column(
                             children: [
-                              Icon(Icons.security,
+                              Icon(Icons.verified,
                                   color: Colors.blue, size: 30),
-                              Text('RTO Verified',
+                              SizedBox(height: 5),
+                              Text('RTO',
+                                  style:
+                                      TextStyle(fontWeight: FontWeight.bold)),
+                              Text('Verified',
                                   style: TextStyle(
-                                      color: Colors.white, fontSize: 16)),
-                              Text('100% Safe',
-                                  style: TextStyle(
-                                      color: Colors.green,
+                                      color: Colors.blue,
                                       fontWeight: FontWeight.bold)),
                             ],
                           ),
@@ -96,89 +164,86 @@ class _HomeScreenState extends State<HomeScreen> {
                   ],
                 ),
               ),
-              SizedBox(height: 40),
+              SizedBox(height: 30),
 
-              // BIG Action Buttons
+              // Main Buttons
               Expanded(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 30),
+                  padding: EdgeInsets.symmetric(horizontal: 20),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      // 🗺️ LIVE MAPS
+                      // LIVE GPS Button
                       SizedBox(
                         width: double.infinity,
-                        height: 80,
+                        height: 60,
                         child: ElevatedButton.icon(
                           onPressed: () {
                             Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => MapScreen()),
-                            );
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => MapScreen()));
                           },
-                          icon: Icon(Icons.map, size: 35, color: Colors.white),
+                          icon: Icon(Icons.location_on,
+                              color: Colors.white, size: 28),
                           label: Text(
-                            '🗺️ LIVE GPS TRACKING',
+                            'LIVE GPS',
                             style: TextStyle(
-                                fontSize: 22,
                                 color: Colors.white,
-                                fontWeight: FontWeight.bold),
+                                fontWeight: FontWeight.bold,
+                                fontSize: 18),
                           ),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blue[700],
-                            elevation: 10,
+                            backgroundColor: Colors.green.shade600,
                             shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(20)),
+                                borderRadius: BorderRadius.circular(15)),
                           ),
                         ),
                       ),
-                      SizedBox(height: 20),
+                      SizedBox(height: 15),
 
-                      // Book Ride
+                      // BOOK RIDE Button
                       SizedBox(
                         width: double.infinity,
-                        height: 80,
+                        height: 60,
                         child: ElevatedButton.icon(
-                          onPressed: () => _showRideOptions(context),
-                          icon: Icon(Icons.motorcycle,
-                              size: 35, color: Colors.white),
+                          onPressed: _showRideBottomSheet,
+                          icon: Icon(Icons.directions_car,
+                              color: Colors.white, size: 28),
                           label: Text(
-                            '🏍️🚗 BOOK RIDE NOW',
+                            'BOOK RIDE',
                             style: TextStyle(
-                                fontSize: 22,
                                 color: Colors.white,
-                                fontWeight: FontWeight.bold),
+                                fontWeight: FontWeight.bold,
+                                fontSize: 18),
                           ),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.orange[600],
-                            elevation: 10,
+                            backgroundColor: Colors.blue.shade600,
                             shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(20)),
+                                borderRadius: BorderRadius.circular(15)),
                           ),
                         ),
                       ),
-                      SizedBox(height: 20),
+                      SizedBox(height: 15),
 
-                      // Driver Login
+                      // SOS Button
                       SizedBox(
                         width: double.infinity,
-                        height: 70,
-                        child: OutlinedButton.icon(
-                          onPressed: () => print('👨‍💼 DRIVER LOGIN'),
-                          icon:
-                              Icon(Icons.person, size: 30, color: Colors.white),
+                        height: 60,
+                        child: ElevatedButton.icon(
+                          onPressed: _showSOSAlert,
+                          icon: Icon(Icons.sos, color: Colors.white, size: 28),
                           label: Text(
-                            '👨‍💼 DRIVER LOGIN',
+                            'SOS EMERGENCY',
                             style: TextStyle(
-                                fontSize: 20,
                                 color: Colors.white,
-                                fontWeight: FontWeight.bold),
+                                fontWeight: FontWeight.bold,
+                                fontSize: 18),
                           ),
-                          style: OutlinedButton.styleFrom(
-                            side: BorderSide(color: Colors.white, width: 2),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.red.shade600,
                             shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(20)),
+                                borderRadius: BorderRadius.circular(15)),
                           ),
                         ),
                       ),
@@ -187,67 +252,22 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
 
-              // SOS Bottom
+              // Driver Login
               Padding(
-                padding: EdgeInsets.all(30),
-                child: SizedBox(
-                  width: double.infinity,
-                  height: 70,
-                  child: ElevatedButton.icon(
-                    onPressed: () => print('🚨 SOS ACTIVATED!'),
-                    icon: Icon(Icons.sos, size: 35, color: Colors.white),
-                    label: Text(
-                      '🚨 EMERGENCY SOS',
-                      style: TextStyle(
-                          fontSize: 22,
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold),
-                    ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.red[800],
-                      elevation: 15,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(20)),
-                    ),
+                padding: EdgeInsets.all(20),
+                child: OutlinedButton.icon(
+                  onPressed: () {
+                    Navigator.push(context,
+                        MaterialPageRoute(builder: (context) => MapScreen()));
+                  },
+                  icon: Icon(Icons.person_add),
+                  label: Text('Driver Login'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    side: BorderSide(color: Colors.white),
+                    padding: EdgeInsets.symmetric(vertical: 12),
                   ),
                 ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  void _showRideOptions(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (context) => Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
-        ),
-        child: Padding(
-          padding: EdgeInsets.all(30),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text('Choose Ride',
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-              SizedBox(height: 30),
-              ListTile(
-                leading:
-                    Icon(Icons.two_wheeler, color: Colors.orange, size: 40),
-                title: Text('Bike (₹15/km)', style: TextStyle(fontSize: 20)),
-                trailing: Icon(Icons.arrow_forward_ios),
-                onTap: () => print('🏍️ BIKE SELECTED'),
-              ),
-              ListTile(
-                leading: Icon(Icons.local_taxi, color: Colors.red, size: 40),
-                title: Text('Car (₹35/km)', style: TextStyle(fontSize: 20)),
-                trailing: Icon(Icons.arrow_forward_ios),
-                onTap: () => print('🚗 CAR SELECTED'),
               ),
             ],
           ),
